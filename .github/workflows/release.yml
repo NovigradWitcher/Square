@@ -60,23 +60,9 @@ jobs:
             echo "keyAlias=$KEY_ALIAS"
             echo "keyPassword=$KEY_PASSWORD"
           } > keystore.properties
-      - name: Write init script
-        run: |
-          cat > init.gradle.kts << 'EOF'
-          allprojects {
-              plugins.withId("com.android.application") {
-                  extensions.configure<com.android.build.api.dsl.ApplicationExtension>("android") {
-                      defaultConfig {
-                          applicationId = providers.gradleProperty("customApplicationId")
-                              .getOrElse("com.spotify.music")
-                      }
-                  }
-              }
-          }
-          EOF
       - name: Build
         # Every ABI and the universal APK: see allAbis in app/build.gradle.kts.
-        run: ./gradlew :app:assembleRelease --init-script init.gradle.kts -PcustomApplicationId=com.spotify.music --stacktrace
+        run: ./gradlew :app:assembleRelease -PcustomApplicationId=com.spotify.music --stacktrace
 
       - name: Draft release
         if: github.ref_type == 'tag'
