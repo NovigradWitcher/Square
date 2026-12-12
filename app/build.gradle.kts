@@ -57,7 +57,7 @@ android {
     experimentalProperties["android.experimental.r8.dex-startup-optimization"] = true
 
     defaultConfig {
-        applicationId = "dev.lelonio.square"
+        applicationId = "com.spotify.music"
         // cpal's Android host is AAudio, which the ndk crate gates at API 26.
         minSdk = 26
         // soloist-android spike: 28 lets the app execute what it downloads.
@@ -152,6 +152,14 @@ android {
             // it every time.
             signingConfig = signingConfigs.findByName("release")
                 ?: signingConfigs.getByName("debug")
+        }
+
+        androidComponents.onVariants { variant ->
+            variant.outputs.forEach { output ->
+                if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
+                    output.outputFileName = "Square_${defaultConfig.versionName}.apk"
+                }
+            }
         }
     }
 
