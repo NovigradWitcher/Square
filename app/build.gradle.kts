@@ -150,6 +150,14 @@ android {
             signingConfig = signingConfigs.findByName("release")
                 ?: signingConfigs.getByName("debug")
         }
+
+        androidComponents.onVariants { variant: ApplicationVariant ->
+            variant.outputs.forEach { output ->
+                if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
+                    output.outputFileName = "Square_${defaultConfig.versionName}.apk"
+                }
+            }
+        }
     }
 
     lint {
