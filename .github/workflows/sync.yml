@@ -1,0 +1,63 @@
+name: Sync from upstream
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+
+    env:
+      UPSTREAM_REPO: https://github.com/Lelonio/Square.git
+      UPSTREAM_BRANCH: master
+      MY_BRANCH: master
+
+    steps:
+      - name: Checkout fork
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.MY_BRANCH }}
+          fetch-depth: 0
+          persist-credentials: true
+
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Add upstream remote and fetch
+        run: |
+          git remote add upstream "$UPSTREAM_REPO"
+          git fetch upstream "$UPSTREAM_BRANCH"
+
+      - name: Check for new upstream commits
+        id: check
+        run: |
+          COUNT=$(git rev-list --count HEAD..upstream/"$UPSTREAM_BRANCH")
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "Fork is $COUNT commits behind upstream"
+
+      - name: Rebase onto upstream (keeps your commits on top)
+        if: steps.check.outputs.count != '0'
+        run: |
+          if ! git rebase upstream/"$UPSTREAM_BRANCH"; then
+            git rebase --abort
+            echo "::error::Rebase conflict — your commits are NOT lost. Run 'git rebase upstream/$UPSTREAM_BRANCH' locally, resolve, and push. Backup branch was created in this run."
+            exit 1
+          fi
+
+      - name: Push rebased history
+        if: steps.check.outputs.count != '0'
+        run: git push --force-with-lease origin "$MY_BRANCH"
+
+      - name: Trigger build workflow
+        if: steps.check.outputs.count != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run build.yml --ref "$MY_BRANCH"
