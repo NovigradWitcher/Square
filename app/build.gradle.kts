@@ -54,7 +54,7 @@ android {
     ndkVersion = ndkVersionForCargo
 
     defaultConfig {
-        applicationId = "dev.lelonio.square"
+        applicationId = "com.spotify.music"
         // cpal's Android host is AAudio, which the ndk crate gates at API 26.
         minSdk = 26
         // soloist-android spike: 28 lets the app execute what it downloads.
