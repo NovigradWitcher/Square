@@ -22,7 +22,7 @@ jobs:
       - name: Checkout fork
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ env.MY_BRANCH }}
           fetch-depth: 0
           persist-credentials: true
 
