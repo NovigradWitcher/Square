@@ -130,6 +130,7 @@
     <string name="mix_auto">Auto</string>
     <string name="mix_overlap">%1$d s</string>
     <string name="copy_link">Copy link</string>
+    <string name="share_song">Share song</string>
     <string name="remove_from_playlist">Remove from playlist</string>
     <string name="queued">Queued</string>
     <string name="added_to">Added to %1$s</string>
@@ -452,6 +453,7 @@
     <string name="glass_where_bar">Glass on the bottom bar</string>
     <string name="glass_where_mini_player">Glass on the playing bar</string>
     <string name="glass_where_player">Glass in the player</string>
+    <string name="glass_clear_player">Faster player glass</string>
     <string name="glass_reset">Back to the profile</string>
 
     <string name="bar_folds">Bar folds away</string>
@@ -842,4 +844,8 @@
     <string name="lyrics_jump">Jump</string>
     <string name="lyrics_size">Lyrics size</string>
     <string name="lyrics_recenter">Back to the song</string>
+    <string name="lyrics_in_notification">Line in the notification</string>
+    <string name="lyrics_in_notification_summary">Show the line being sung under the title in the notification and on the lock screen</string>
+    <string name="glass_bar_blur">Blurred top bar</string>
+    <string name="glass_group_effects">Effects</string>
 </resources>
